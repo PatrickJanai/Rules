@@ -140,77 +140,77 @@ proxy-groups:
     type: select
     proxies:
       - "♻️ 自动选择"
-      - "🇭🇰 香港节点"
-      - "🇯🇵 日本节点"
-      - "🇺🇸 美国节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
 
   - name: "🤖 AI服务"
     type: select
     proxies:
-      - "🇺🇸 美国节点"
-      - "🇯🇵 日本节点"
-      - "🇭🇰 香港节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
       - DIRECT
 
   - name: "🎬 流媒体"
     type: select
     proxies:
-      - "🇺🇸 美国节点"
-      - "🇯🇵 日本节点"
-      - "🇭🇰 香港节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
       - DIRECT
 
   - name: "💬 电报专用"
     type: select
     proxies:
-      - "🇭🇰 香港节点"
-      - "🇯🇵 日本节点"
-      - "🇺🇸 美国节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
       - DIRECT
 
   - name: "Ⓜ️ 微软服务"
     type: select
     proxies:
-      - "🇯🇵 日本节点"
-      - "🇺🇸 美国节点"
-      - "🇭🇰 香港节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
       - DIRECT
 
   # - name: "🍎 苹果服务"
   #   type: select
   #   proxies:
-  #     - "🇭🇰 香港节点"
-  #     - "🇯🇵 日本节点"
-  #     - "🇺🇸 美国节点"
-  #     - "🇹🇼 台湾节点"
+  #     - "🇭🇰 香港"
+  #     - "🇯🇵 日本"
+  #     - "🇺🇸 美国"
+  #     - "🇹🇼 台湾"
   #     - "🌍 其他地区"
-  #     - "🌐 全部节点"
+  #     - "🌐 全部"
   #     - DIRECT
 
   - name: "🔍 谷歌服务"
     type: select
     proxies:
-      - "🇺🇸 美国节点"
-      - "🇯🇵 日本节点"
-      - "🇭🇰 香港节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
       - DIRECT
 
   - name: "🖥️ 软件分流"
@@ -218,18 +218,18 @@ proxy-groups:
     proxies:
       - "🚀 默认代理"
       - "♻️ 自动选择"
-      - "🇭🇰 香港节点"
-      - "🇯🇵 日本节点"
-      - "🇺🇸 美国节点"
-      - "🇹🇼 台湾节点"
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
       - "🌍 其他地区"
-      - "🌐 全部节点"
+      - "🌐 全部"
       - DIRECT
 
 
   # ---------- 系统组 ----------
 
-  - name: "🌐 全部节点"
+  - name: "🌐 全部"
     type: select
     include-all-proxies: true
     exclude-type: "Direct"
@@ -249,7 +249,7 @@ proxy-groups:
   # 地区节点
   # ==========================================================
 
-  - name: "🇭🇰 香港节点"
+  - name: "🇭🇰 香港"
     type: url-test
     include-all-proxies: true
     filter: '(?i)🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong'
@@ -260,10 +260,10 @@ proxy-groups:
     tolerance: 50
     lazy: true
 
-  - name: "🇯🇵 日本节点"
+  - name: "🇹🇼 台湾"
     type: url-test
     include-all-proxies: true
-    filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
+    filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
     url: "https://cp.cloudflare.com/generate_204"
@@ -271,7 +271,7 @@ proxy-groups:
     tolerance: 50
     lazy: true
 
-  - name: "🇺🇸 美国节点"
+  - name: "🇺🇸 美国"
     type: url-test
     include-all-proxies: true
     filter: '(?i)🇺🇸|美国|美|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco'
@@ -282,10 +282,10 @@ proxy-groups:
     tolerance: 50
     lazy: true
 
-  - name: "🇹🇼 台湾节点"
+  - name: "🇯🇵 日本"
     type: url-test
     include-all-proxies: true
-    filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
+    filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
     url: "https://cp.cloudflare.com/generate_204"
@@ -299,10 +299,6 @@ proxy-groups:
   #
   # 除香港 / 日本 / 美国 / 台湾之外，
   # 其它所有代理节点自动进入此组。
-  #
-  # 这样无论机场出现德国、加拿大、英国、越南、印度，
-  # 还是未来出现法国、荷兰、澳大利亚、巴西等节点，
-  # 都不需要再次修改配置。
   # ==========================================================
 
   - name: "🌍 其他地区"
