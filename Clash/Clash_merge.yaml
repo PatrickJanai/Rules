@@ -25,7 +25,7 @@ ipv6: false
 
 tun:
   enable: true
-  stack: mixed
+  stack: gvisor
   auto-route: true
   auto-detect-interface: true
   strict-route: true
@@ -54,7 +54,7 @@ dns:
   # Fake-IP 黑名单
   fake-ip-filter-mode: blacklist
   fake-ip-filter:
-    - '*.lan'
+    - '.lan'
 
   # DNS 上游
   nameserver:
@@ -66,9 +66,27 @@ dns:
     - 223.5.5.5
     - 223.6.6.6
 
+  # 海外域名走海外 DoH，避免污染
+  nameserver-policy:
+    "geolocation-!cn":
+      - https://cloudflare-dns.com/dns-query
+      - https://dns.google/dns-query
+
   # 代理节点域名解析
   proxy-server-nameserver:
     - https://doh.pub/dns-query
+
+
+  # 海外备用 DNS，用于兜底
+  fallback:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    geosite:
+      - gfw
 
 
 # ============================================================
@@ -285,7 +303,6 @@ proxy-groups:
     include-all-providers: true
     filter: '(?i)🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    exclude-type: "Direct"
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -296,7 +313,6 @@ proxy-groups:
     include-all-providers: true
     filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    exclude-type: "Direct"
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -307,7 +323,6 @@ proxy-groups:
     include-all-providers: true
     filter: '(?i)🇺🇸|美国|美|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    exclude-type: "Direct"
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -318,7 +333,6 @@ proxy-groups:
     include-all-providers: true
     filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    exclude-type: "Direct"
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
     tolerance: 50
@@ -335,9 +349,7 @@ proxy-groups:
   - name: "🌍 其它"
     type: select
     include-all-providers: true
-    filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei)).*'
-    exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    exclude-type: "Direct"
+    exclude-filter: '(?i)🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei|官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
 
 
   # ---------- 系统组 ----------
@@ -345,7 +357,6 @@ proxy-groups:
   - name: "♻️ 自动"
     type: url-test
     include-all-providers: true
-    exclude-type: "Direct"
     exclude-filter: "(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website"
     url: "https://cp.cloudflare.com/generate_204"
     interval: 300
@@ -355,7 +366,6 @@ proxy-groups:
   - name: "🌐 全部"
     type: select
     include-all-providers: true
-    exclude-type: "Direct"
 
 
   # ---------- 广告拦截 ----------
