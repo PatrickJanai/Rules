@@ -167,7 +167,7 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  - name: "🎞️ Anime"
+  - name: "🎞️ Bahamut"
     type: select
     proxies:
       - "🇭🇰 香港"
@@ -351,8 +351,8 @@ rules:
   - "GEOSITE,netflix,🎬 Media"
   - "RULE-SET,youtube,🎬 Media"
 
-  # Anime
-  - "GEOSITE,bahamut,🎞️ Anime"
+  # Bahamut
+  - "GEOSITE,bahamut,🎞️ Bahamut"
 
   # Apple
   # - "RULE-SET,apple,🍎 苹果服务"
