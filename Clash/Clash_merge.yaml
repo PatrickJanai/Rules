@@ -8,7 +8,7 @@
 # Clash Verge → 订阅 → 全局扩展覆写配置
 # 将本文件完整粘贴后保存即可。
 #
-# Rule Provider 使用本地规则文件（type: file）。
+# Rule Provider 每 24 小时自动更新（来自 fork：PatrickJanai/Rules）。
 # ============================================================
 
 
@@ -79,46 +79,53 @@ dns:
 rule-providers:
 
   ads:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/ads.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ads.yaml"
 
   ai:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/ai.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ai.yaml"
 
   youtube:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/youtube.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/youtube.yaml"
 
   disney:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/disney.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
 
   apple:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/apple.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/apple.yaml"
 
   google:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/google.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/google.yaml"
 
   software:
-    type: file
+    type: http
     behavior: classical
     format: yaml
-    path: "C:/Project/Rules/Clash/rules/software.yaml"
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/software.yaml"
 
 
 # ============================================================
