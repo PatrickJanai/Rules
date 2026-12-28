@@ -342,11 +342,6 @@ proxy-groups:
 
   # ---------- 系统组 ----------
 
-  - name: "🌐 全部"
-    type: select
-    include-all-providers: true
-    exclude-type: "Direct"
-
   - name: "♻️ 自动"
     type: url-test
     include-all-providers: true
@@ -356,6 +351,11 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
+
+  - name: "🌐 全部"
+    type: select
+    include-all-providers: true
+    exclude-type: "Direct"
 
 
   # ---------- 广告拦截 ----------
