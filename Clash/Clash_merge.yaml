@@ -136,7 +136,7 @@ proxy-groups:
 
   # ---------- 用户自选组 ----------
 
-  - name: "🚀 默认代理 [自选]"
+  - name: "🚀 默认代理"
     type: select
     proxies:
       - "♻️ 自动选择"
@@ -147,7 +147,7 @@ proxy-groups:
       - "🌍 其他地区"
       - "🌐 全部节点"
 
-  - name: "🤖 AI服务 [自选]"
+  - name: "🤖 AI服务"
     type: select
     proxies:
       - "🇺🇸 美国节点"
@@ -158,18 +158,7 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "📺 油管专用 [自选]"
-    type: select
-    proxies:
-      - "🇭🇰 香港节点"
-      - "🇺🇸 美国节点"
-      - "🇯🇵 日本节点"
-      - "🇹🇼 台湾节点"
-      - "🌍 其他地区"
-      - "🌐 全部节点"
-      - DIRECT
-
-  - name: "🎬 流媒体 [自选]"
+  - name: "🎬 流媒体"
     type: select
     proxies:
       - "🇺🇸 美国节点"
@@ -180,7 +169,7 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "💬 电报专用 [自选]"
+  - name: "💬 电报专用"
     type: select
     proxies:
       - "🇭🇰 香港节点"
@@ -191,7 +180,7 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "Ⓜ️ 微软服务 [自选]"
+  - name: "Ⓜ️ 微软服务"
     type: select
     proxies:
       - "🇯🇵 日本节点"
@@ -202,7 +191,7 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "🍎 苹果服务 [自选]"
+  - name: "🍎 苹果服务"
     type: select
     proxies:
       - "🇭🇰 香港节点"
@@ -213,7 +202,7 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "🔍 谷歌服务 [自选]"
+  - name: "🔍 谷歌服务"
     type: select
     proxies:
       - "🇺🇸 美国节点"
@@ -224,10 +213,10 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "🖥️ 软件分流 [自选]"
+  - name: "🖥️ 软件分流"
     type: select
     proxies:
-      - "🚀 默认代理 [自选]"
+      - "🚀 默认代理"
       - "♻️ 自动选择"
       - "🇭🇰 香港节点"
       - "🇯🇵 日本节点"
@@ -340,7 +329,7 @@ proxy-groups:
 rules:
 
   # 软件进程优先
-  - "RULE-SET,software,🖥️ 软件分流 [自选]"
+  - "RULE-SET,software,🖥️ 软件分流"
 
   # 私有地址 / 局域网
   - "GEOSITE,private,DIRECT"
@@ -350,30 +339,30 @@ rules:
   - "RULE-SET,ads,🛑 广告拦截"
 
   # AI
-  - "RULE-SET,ai,🤖 AI服务 [自选]"
+  - "RULE-SET,ai,🤖 AI服务"
 
   # YouTube
-  - "RULE-SET,youtube,📺 油管专用 [自选]"
+  - "RULE-SET,youtube,🎬 流媒体"
 
   # 流媒体
-  - "RULE-SET,disney,🎬 流媒体 [自选]"
-  - "GEOSITE,netflix,🎬 流媒体 [自选]"
+  - "RULE-SET,disney,🎬 流媒体"
+  - "GEOSITE,netflix,🎬 流媒体"
 
   # Apple
-  - "RULE-SET,apple,🍎 苹果服务 [自选]"
+  - "RULE-SET,apple,🍎 苹果服务"
 
   # Google
-  - "RULE-SET,google,🔍 谷歌服务 [自选]"
+  - "RULE-SET,google,🔍 谷歌服务"
 
   # Telegram
-  - "GEOSITE,telegram,💬 电报专用 [自选]"
+  - "GEOSITE,telegram,💬 电报专用"
 
   # Microsoft
-  - "GEOSITE,microsoft,Ⓜ️ 微软服务 [自选]"
+  - "GEOSITE,microsoft,Ⓜ️ 微软服务"
 
   # 中国大陆
   - "GEOSITE,CN,DIRECT"
   - "GEOIP,CN,DIRECT,no-resolve"
 
   # 其他流量
-  - "MATCH,🚀 默认代理 [自选]"
+  - "MATCH,🚀 默认代理"
