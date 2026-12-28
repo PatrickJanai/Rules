@@ -387,7 +387,7 @@ rules:
   - "GEOSITE,google,🔍 Google"
 
   #gemini
-  - "GEOSITE,google-gemini,✨ Gemini"
+  - "GEOSITE,google-deepmind,✨ Gemini"
 
   # Telegram
   - "GEOSITE,telegram,🖥️ Software"
