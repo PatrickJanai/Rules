@@ -1,6 +1,4 @@
 # ============================================================
-# 阿尔忒弥斯实验室 · Clash 完美分流 3.0
-#
 # 面向 Clash Verge / Mihomo
 # 支持 Fake-IP、TUN、IPv6 防泄漏及多场景规则分流。
 #
@@ -78,12 +76,12 @@ dns:
 
 rule-providers:
 
-  ads:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ads.yaml"
+  #ads:
+  #  type: http
+  #  behavior: classical
+  #  format: yaml
+  #  interval: 86400
+  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ads.yaml"
 
   ai:
     type: http
@@ -106,12 +104,12 @@ rule-providers:
     interval: 86400
     url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
 
-  apple:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/apple.yaml"
+  #apple:
+  #  type: http
+  #  behavior: classical
+  #  format: yaml
+  #  interval: 86400
+  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/apple.yaml"
 
   google:
     type: http
@@ -136,15 +134,15 @@ proxy-groups:
 
   # ---------- 用户自选组 ----------
 
-  - name: "🚀 默认代理"
+  - name: "🚀 Default"
     type: select
     proxies:
-      - "♻️ 自动选择"
+      - "♻️ 自动"
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
-      - "🌍 其他地区"
+      - "🌍 其它"
       - "🌐 全部"
 
   - name: "🤖 AI服务"
@@ -154,7 +152,7 @@ proxy-groups:
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
-      - "🌍 其他地区"
+      - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
@@ -165,29 +163,29 @@ proxy-groups:
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
-      - "🌍 其他地区"
+      - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
-  - name: "💬 电报专用"
+  #- name: "💬 电报专用"
+  #  type: select
+  #  proxies:
+  #    - "🇭🇰 香港"
+  #    - "🇹🇼 台湾"
+  #    - "🇺🇸 美国"
+  #    - "🇯🇵 日本"
+  #    - "🌍 其它"
+  #    - "🌐 全部"
+  #    - DIRECT
+
+  - name: "Ⓜ️ Microsoft"
     type: select
     proxies:
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
-      - "🌍 其他地区"
-      - "🌐 全部"
-      - DIRECT
-
-  - name: "Ⓜ️ 微软服务"
-    type: select
-    proxies:
-      - "🇭🇰 香港"
-      - "🇹🇼 台湾"
-      - "🇺🇸 美国"
-      - "🇯🇵 日本"
-      - "🌍 其他地区"
+      - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
@@ -198,31 +196,31 @@ proxy-groups:
   #     - "🇯🇵 日本"
   #     - "🇺🇸 美国"
   #     - "🇹🇼 台湾"
-  #     - "🌍 其他地区"
+  #     - "🌍 其它"
   #     - "🌐 全部"
   #     - DIRECT
 
-  - name: "🔍 谷歌服务"
+  - name: "🔍 Google"
     type: select
     proxies:
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
-      - "🌍 其他地区"
+      - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
-  - name: "🖥️ 软件分流"
+  - name: "🖥️ Software"
     type: select
     proxies:
-      - "🚀 默认代理"
-      - "♻️ 自动选择"
+      - "🚀 Default"
+      - "♻️ 自动"
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
-      - "🌍 其他地区"
+      - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
@@ -234,7 +232,7 @@ proxy-groups:
     include-all-proxies: true
     exclude-type: "Direct"
 
-  - name: "♻️ 自动选择"
+  - name: "♻️ 自动"
     type: url-test
     include-all-proxies: true
     exclude-type: "Direct"
@@ -295,13 +293,13 @@ proxy-groups:
 
 
   # ==========================================================
-  # 其他地区
+  # 其它
   #
   # 除香港 / 日本 / 美国 / 台湾之外，
-  # 其它所有代理节点自动进入此组。
+  # 其它所有节点自动进入此组。
   # ==========================================================
 
-  - name: "🌍 其他地区"
+  - name: "🌍 其它"
     type: select
     include-all-proxies: true
     filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei)).*'
@@ -311,11 +309,11 @@ proxy-groups:
 
   # ---------- 广告拦截 ----------
 
-  - name: "🛑 广告拦截"
-    type: select
-    proxies:
-      - REJECT
-      - DIRECT
+  #- name: "🛑 广告拦截"
+  #  type: select
+  #  proxies:
+  #    - REJECT
+  #    - DIRECT
 
 
 # ============================================================
@@ -325,14 +323,14 @@ proxy-groups:
 rules:
 
   # 软件进程优先
-  - "RULE-SET,software,🖥️ 软件分流"
+  - "RULE-SET,software,🖥️ Software"
 
   # 私有地址 / 局域网
   - "GEOSITE,private,DIRECT"
   - "GEOIP,private,DIRECT,no-resolve"
 
   # 广告
-  - "RULE-SET,ads,🛑 广告拦截"
+  # - "RULE-SET,ads,🛑 广告拦截"
 
   # AI
   - "RULE-SET,ai,🤖 AI服务"
@@ -346,17 +344,17 @@ rules:
   # - "RULE-SET,apple,🍎 苹果服务"
 
   # Google
-  - "RULE-SET,google,🔍 谷歌服务"
+  - "RULE-SET,google,🔍 Google"
 
   # Telegram
-  - "GEOSITE,telegram,💬 电报专用"
+  # - "GEOSITE,telegram,💬 电报专用"
 
   # Microsoft
-  - "GEOSITE,microsoft,Ⓜ️ 微软服务"
+  - "GEOSITE,microsoft,Ⓜ️ Microsoft"
 
   # 中国大陆
   - "GEOSITE,CN,DIRECT"
   - "GEOIP,CN,DIRECT,no-resolve"
 
   # 其他流量
-  - "MATCH,🚀 默认代理"
+  - "MATCH,🚀 Default"
