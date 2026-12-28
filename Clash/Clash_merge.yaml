@@ -2,7 +2,6 @@
 # 面向 Clash Verge / Mihomo
 # 支持 Fake-IP 及多场景规则分流。
 # TUN / IPv6 由 Clash Verge「设置」页接管，请勿在此写入（值会被丢弃）。
-# 内置 4 个订阅（provide1 / provide2 / provide3 / provide4）节点合并。
 #
 # 使用：
 # Clash Verge → 订阅 → 全局扩展覆写配置
@@ -10,7 +9,6 @@
 #
 # Proxy Provider 每 6 小时自动更新订阅；Rule Provider 每 24 小时自动更新（PatrickJanai/Rules）。
 # ============================================================
-
 
 # ============================================================
 # DNS
@@ -48,9 +46,8 @@ dns:
   proxy-server-nameserver:
     - https://doh.pub/dns-query
 
-
 # ============================================================
-# Proxy Providers（多订阅合并）
+# Proxy Providers 多订阅合并
 # ============================================================
 
 proxy-providers:
@@ -60,15 +57,14 @@ proxy-providers:
     path: "./proxy_provider/provide1.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide1|"
-
+      additional-prefix: "provide1 | "
   provide2:
     type: http
     url: "https://c7a91e3b-84d2-4c6f-9b71-2e8d4a6f3c11.com/sabusuku?token=<PROVIDE2_TOKEN>"
     path: "./proxy_provider/provide2.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide2|"
+      additional-prefix: "provide2 | "
 
   provide3:
     type: http
@@ -76,7 +72,7 @@ proxy-providers:
     path: "./proxy_provider/provide3.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide3|"
+      additional-prefix: "provide3 | "
 
   provide4:
     type: http
@@ -84,7 +80,7 @@ proxy-providers:
     path: "./proxy_provider/provide4.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide4|"
+      additional-prefix: "provide4 | "
 
 
 # ============================================================
@@ -149,7 +145,7 @@ rule-providers:
 
 proxy-groups:
 
-  # ---------- 用户自选组 ----------
+  # ---------- 自选组 ----------
 
   - name: "🚀 Default"
     type: select
@@ -252,11 +248,7 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-
-
-  # ==========================================================
-  # 地区节点
-  # ==========================================================
+  # ---------- 地区节点 ----------
 
   - name: "🇭🇰 香港"
     type: url-test
@@ -298,19 +290,13 @@ proxy-groups:
     tolerance: 50
     lazy: true
 
-
-  # ==========================================================
-  # 其它
-  #
-  # 除香港 / 日本 / 美国 / 台湾之外，
-  # 其它所有节点自动进入此组。
-  # ==========================================================
+  # ---------- 其它节点 ---------- 
+  # 除香港 / 日本 / 美国 / 台湾之外，其它所有节点自动进入此组。
 
   - name: "🌍 其它"
     type: select
     include-all-providers: true
     exclude-filter: '(?i)🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei|官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-
 
   # ---------- 系统组 ----------
 
@@ -327,7 +313,6 @@ proxy-groups:
     type: select
     include-all-providers: true
 
-
   # ---------- 广告拦截 ----------
 
   #- name: "🛑 广告拦截"
@@ -335,7 +320,6 @@ proxy-groups:
   #  proxies:
   #    - REJECT
   #    - DIRECT
-
 
 # ============================================================
 # Rules
