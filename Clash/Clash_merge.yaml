@@ -275,23 +275,6 @@ proxy-groups:
       - DIRECT
 
 
-  # ---------- 系统组 ----------
-
-  - name: "🌐 全部"
-    type: select
-    include-all-providers: true
-    exclude-type: "Direct"
-
-  - name: "♻️ 自动"
-    type: url-test
-    include-all-providers: true
-    exclude-type: "Direct"
-    exclude-filter: "(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website"
-    url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
-    tolerance: 50
-    lazy: true
-
 
   # ==========================================================
   # 地区节点
@@ -355,6 +338,24 @@ proxy-groups:
     filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei)).*'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
+
+
+  # ---------- 系统组 ----------
+
+  - name: "🌐 全部"
+    type: select
+    include-all-providers: true
+    exclude-type: "Direct"
+
+  - name: "♻️ 自动"
+    type: url-test
+    include-all-providers: true
+    exclude-type: "Direct"
+    exclude-filter: "(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website"
+    url: "https://cp.cloudflare.com/generate_204"
+    interval: 300
+    tolerance: 50
+    lazy: true
 
 
   # ---------- 广告拦截 ----------
