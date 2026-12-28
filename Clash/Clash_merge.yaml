@@ -135,7 +135,6 @@ proxy-groups:
       - "♻️ 自动选择"
       - "🇭🇰 香港节点"
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇺🇸 美国节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
@@ -146,7 +145,6 @@ proxy-groups:
     proxies:
       - "🇺🇸 美国节点"
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
@@ -159,7 +157,6 @@ proxy-groups:
       - "🇭🇰 香港节点"
       - "🇺🇸 美国节点"
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
       - "🌐 全部节点"
@@ -171,7 +168,6 @@ proxy-groups:
       - "🇺🇸 美国节点"
       - "🇯🇵 日本节点"
       - "🇭🇰 香港节点"
-      - "🇸🇬 新加坡节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
       - "🌐 全部节点"
@@ -181,7 +177,6 @@ proxy-groups:
     type: select
     proxies:
       - "🇭🇰 香港节点"
-      - "🇸🇬 新加坡节点"
       - "🇯🇵 日本节点"
       - "🇺🇸 美国节点"
       - "🇹🇼 台湾节点"
@@ -193,7 +188,6 @@ proxy-groups:
     type: select
     proxies:
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇺🇸 美国节点"
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
@@ -206,7 +200,6 @@ proxy-groups:
     proxies:
       - "🇭🇰 香港节点"
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇺🇸 美国节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
@@ -218,7 +211,6 @@ proxy-groups:
     proxies:
       - "🇺🇸 美国节点"
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
@@ -232,7 +224,6 @@ proxy-groups:
       - "♻️ 自动选择"
       - "🇭🇰 香港节点"
       - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
       - "🇺🇸 美国节点"
       - "🇹🇼 台湾节点"
       - "🌍 其他地区"
@@ -284,17 +275,6 @@ proxy-groups:
     tolerance: 50
     lazy: true
 
-  - name: "🇸🇬 新加坡节点"
-    type: url-test
-    include-all-proxies: true
-    filter: '(?i)🇸🇬|新加坡|新国|\bSG\b|\bSGP\b|Singapore'
-    exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    exclude-type: "Direct"
-    url: "https://cp.cloudflare.com/generate_204"
-    interval: 300
-    tolerance: 50
-    lazy: true
-
   - name: "🇺🇸 美国节点"
     type: url-test
     include-all-proxies: true
@@ -321,7 +301,7 @@ proxy-groups:
   # ==========================================================
   # 其他地区
   #
-  # 除香港 / 日本 / 新加坡 / 美国 / 台湾之外，
+  # 除香港 / 日本 / 美国 / 台湾之外，
   # 其它所有代理节点自动进入此组。
   #
   # 这样无论机场出现德国、加拿大、英国、越南、印度，
@@ -332,7 +312,7 @@ proxy-groups:
   - name: "🌍 其他地区"
     type: select
     include-all-proxies: true
-    filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇸🇬|🇺🇸|🇹🇼|香港|日本|新加坡|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bSG\b|\bSGP\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|Singapore|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei)).*'
+    filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei)).*'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
 
