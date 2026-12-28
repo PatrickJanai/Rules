@@ -60,7 +60,7 @@ proxy-providers:
     path: "./proxy_provider/provide1.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide1 |"
+      additional-prefix: "provide1|"
 
   provide2:
     type: http
@@ -68,7 +68,7 @@ proxy-providers:
     path: "./proxy_provider/provide2.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide2 |"
+      additional-prefix: "provide2|"
 
   provide3:
     type: http
@@ -76,7 +76,7 @@ proxy-providers:
     path: "./proxy_provider/provide3.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide3 |"
+      additional-prefix: "provide3|"
 
   provide4:
     type: http
@@ -84,7 +84,7 @@ proxy-providers:
     path: "./proxy_provider/provide4.yaml"
     interval: 21600
     override:
-      additional-prefix: "provide4 |"
+      additional-prefix: "provide4|"
 
 
 # ============================================================
