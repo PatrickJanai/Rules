@@ -279,12 +279,12 @@ proxy-groups:
 
   - name: "🌐 全部"
     type: select
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     exclude-type: "Direct"
 
   - name: "♻️ 自动"
     type: url-test
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     exclude-type: "Direct"
     exclude-filter: "(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website"
     url: "https://cp.cloudflare.com/generate_204"
@@ -299,7 +299,7 @@ proxy-groups:
 
   - name: "🇭🇰 香港"
     type: url-test
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     filter: '(?i)🇭🇰|香港|港|\bHK\b|\bHKG\b|Hong[ -]?Kong'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
@@ -310,7 +310,7 @@ proxy-groups:
 
   - name: "🇹🇼 台湾"
     type: url-test
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
@@ -321,7 +321,7 @@ proxy-groups:
 
   - name: "🇺🇸 美国"
     type: url-test
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     filter: '(?i)🇺🇸|美国|美|\bUS\b|\bUSA\b|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
@@ -332,7 +332,7 @@ proxy-groups:
 
   - name: "🇯🇵 日本"
     type: url-test
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
@@ -351,7 +351,7 @@ proxy-groups:
 
   - name: "🌍 其它"
     type: select
-    use: [provide1, provide2, provide3, provide4]
+    include-all-providers: true
     filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇹🇼|香港|日本|美国|台湾|\bHK\b|\bHKG\b|\bJP\b|\bJPN\b|\bUS\b|\bUSA\b|\bTW\b|\bTWN\b|Hong[ -]?Kong|Japan|Tokyo|Osaka|United[ -]?States|America|Los[ -]?Angeles|New[ -]?York|San[ -]?Francisco|Taiwan|Taipei)).*'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     exclude-type: "Direct"
