@@ -145,7 +145,7 @@ proxy-groups:
       - "🌍 其它"
       - "🌐 全部"
 
-  - name: "🤖 AI服务"
+  - name: "🤖 AI"
     type: select
     proxies:
       - "🇭🇰 香港"
@@ -156,7 +156,18 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  - name: "🎬 流媒体"
+  - name: "🎬 Media"
+    type: select
+    proxies:
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
+      - "🌍 其它"
+      - "🌐 全部"
+      - DIRECT
+
+  - name: "🎞️ Anime"
     type: select
     proxies:
       - "🇭🇰 香港"
@@ -333,12 +344,15 @@ rules:
   # - "RULE-SET,ads,🛑 广告拦截"
 
   # AI
-  - "RULE-SET,ai,🤖 AI服务"
+  - "RULE-SET,ai,🤖 AI"
 
-  # 流媒体
-  - "RULE-SET,disney,🎬 流媒体"
-  - "GEOSITE,netflix,🎬 流媒体"
-  - "RULE-SET,youtube,🎬 流媒体"
+  # Media
+  - "RULE-SET,disney,🎬 Media"
+  - "GEOSITE,netflix,🎬 Media"
+  - "RULE-SET,youtube,🎬 Media"
+
+  # Anime
+  - "GEOSITE,bahamut,🎞️ Anime"
 
   # Apple
   # - "RULE-SET,apple,🍎 苹果服务"
@@ -347,7 +361,7 @@ rules:
   - "RULE-SET,google,🔍 Google"
 
   # Telegram
-  # - "GEOSITE,telegram,💬 电报专用"
+  - "GEOSITE,telegram,🖥️ Software"
 
   # Microsoft
   - "GEOSITE,microsoft,Ⓜ️ Microsoft"
