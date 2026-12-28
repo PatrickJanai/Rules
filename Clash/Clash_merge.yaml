@@ -191,16 +191,16 @@ proxy-groups:
       - "🌐 全部节点"
       - DIRECT
 
-  - name: "🍎 苹果服务"
-    type: select
-    proxies:
-      - "🇭🇰 香港节点"
-      - "🇯🇵 日本节点"
-      - "🇺🇸 美国节点"
-      - "🇹🇼 台湾节点"
-      - "🌍 其他地区"
-      - "🌐 全部节点"
-      - DIRECT
+  # - name: "🍎 苹果服务"
+  #   type: select
+  #   proxies:
+  #     - "🇭🇰 香港节点"
+  #     - "🇯🇵 日本节点"
+  #     - "🇺🇸 美国节点"
+  #     - "🇹🇼 台湾节点"
+  #     - "🌍 其他地区"
+  #     - "🌐 全部节点"
+  #     - DIRECT
 
   - name: "🔍 谷歌服务"
     type: select
@@ -341,15 +341,13 @@ rules:
   # AI
   - "RULE-SET,ai,🤖 AI服务"
 
-  # YouTube
-  - "RULE-SET,youtube,🎬 流媒体"
-
   # 流媒体
   - "RULE-SET,disney,🎬 流媒体"
   - "GEOSITE,netflix,🎬 流媒体"
+  - "RULE-SET,youtube,🎬 流媒体"
 
   # Apple
-  - "RULE-SET,apple,🍎 苹果服务"
+  # - "RULE-SET,apple,🍎 苹果服务"
 
   # Google
   - "RULE-SET,google,🔍 谷歌服务"
