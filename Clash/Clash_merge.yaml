@@ -96,26 +96,26 @@ rule-providers:
   #  interval: 86400
   #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ads.yaml"
 
-  ai:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ai.yaml"
+  #ai:
+  #  type: http
+  #  behavior: classical
+  #  format: yaml
+  #  interval: 86400
+  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ai.yaml"
 
-  youtube:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/youtube.yaml"
+  #youtube:
+  #  type: http
+  #  behavior: classical
+  #  format: yaml
+  #  interval: 86400
+  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/youtube.yaml"
 
-  disney:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
+  #disney:
+  #  type: http
+  #  behavior: classical
+  #  format: yaml
+  #  interval: 86400
+  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
 
   #apple:
   #  type: http
@@ -124,12 +124,12 @@ rule-providers:
   #  interval: 86400
   #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/apple.yaml"
 
-  google:
-    type: http
-    behavior: classical
-    format: yaml
-    interval: 86400
-    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/google.yaml"
+  #google:
+  #  type: http
+  #  behavior: classical
+  #  format: yaml
+  #  interval: 86400
+  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/google.yaml"
 
   software:
     type: http
@@ -345,12 +345,12 @@ rules:
   # - "RULE-SET,ads,🛑 广告拦截"
 
   # AI
-  - "RULE-SET,ai,🤖 AI"
+  - "GEOSITE,ai,🤖 AI"
 
   # Media
-  - "RULE-SET,disney,🎬 Media"
+  - "GEOSITE,disney,🎬 Media"
   - "GEOSITE,netflix,🎬 Media"
-  - "RULE-SET,youtube,🎬 Media"
+  - "GEOSITE,youtube,🎬 Media"
 
   # Bahamut
   - "GEOSITE,bahamut,🎞️ Bahamut"
@@ -359,10 +359,10 @@ rules:
   # - "RULE-SET,apple,🍎 苹果服务"
 
   # Google
-  - "RULE-SET,google,🔍 Google"
+  - "GEOSITE,google,🔍 Google"
 
   # Telegram
-  - "GEOSITE,telegram,🖥️ Software"
+  - "RULE-SET,telegram,🖥️ Software"
 
   # Microsoft
   - "GEOSITE,microsoft,Ⓜ️ Microsoft"
