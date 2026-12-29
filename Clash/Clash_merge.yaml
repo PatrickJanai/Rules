@@ -52,14 +52,6 @@ dns:
 
 proxy-providers:
 
-  provide3:
-    type: http
-    url: "https://xn--9kqs1lo79d.cc/api/v1/chuixue?token=<PROVIDE3_TOKEN>"
-    path: "./proxy_provider/provide3.yaml"
-    interval: 21600
-    override:
-      additional-prefix: "provide3 | "
-
   provide1:
     type: http
     url: "https://sub1.smallstrawberry.com/api/v1/client/subscribe?token=<PROVIDE1_TOKEN>"
@@ -75,6 +67,14 @@ proxy-providers:
     interval: 21600
     override:
       additional-prefix: "provide2 | "
+
+  provide3:
+    type: http
+    url: "https://xn--9kqs1lo79d.cc/api/v1/chuixue?token=<PROVIDE3_TOKEN>"
+    path: "./proxy_provider/provide3.yaml"
+    interval: 21600
+    override:
+      additional-prefix: "provide3 | "
 
   provide4:
     type: http
@@ -164,17 +164,6 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  #- name: "💬 电报专用"
-  #  type: select
-  #  proxies:
-  #    - "🇭🇰 香港"
-  #    - "🇹🇼 台湾"
-  #    - "🇺🇸 美国"
-  #    - "🇯🇵 日本"
-  #    - "🌍 其它"
-  #    - "🌐 全部"
-  #    - DIRECT
-
   - name: "Ⓜ️ Microsoft"
     type: select
     proxies:
@@ -185,17 +174,6 @@ proxy-groups:
       - "🌍 其它"
       - "🌐 全部"
       - DIRECT
-
-  # - name: "🍎 苹果服务"
-  #   type: select
-  #   proxies:
-  #     - "🇭🇰 香港"
-  #     - "🇯🇵 日本"
-  #     - "🇺🇸 美国"
-  #     - "🇹🇼 台湾"
-  #     - "🌍 其它"
-  #     - "🌐 全部"
-  #     - DIRECT
 
   - name: "🔍 Google"
     type: select
@@ -339,8 +317,6 @@ rules:
   - "GEOSITE,private,DIRECT"
   - "GEOIP,private,DIRECT,no-resolve"
 
-  # 广告
-  # - "RULE-SET,ads,🛑 广告拦截"
   
   #OpenAI
   - "GEOSITE,openai,⚫ OpenAI"
@@ -355,8 +331,6 @@ rules:
   # Bahamut
   - "GEOSITE,bahamut,🎞️ Bahamut"
 
-  # Apple
-  # - "RULE-SET,apple,🍎 苹果服务"
 
   # Google
   - "GEOSITE,google,🔍 Google"
@@ -371,3 +345,6 @@ rules:
 
   # 其他流量
   - "MATCH,🚀 Default"
+
+  # 广告
+  # - "RULE-SET,ads,🛑 广告拦截"
