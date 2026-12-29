@@ -89,48 +89,6 @@ proxy-providers:
 
 rule-providers:
 
-  #ads:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ads.yaml"
-
-  #ai:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ai.yaml"
-
-  #youtube:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/youtube.yaml"
-
-  #disney:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
-
-  #apple:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/apple.yaml"
-
-  #google:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/google.yaml"
-
   software:
     type: http
     behavior: classical
