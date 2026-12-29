@@ -51,20 +51,6 @@ dns:
 # ============================================================
 
 proxy-providers:
-  provide1:
-    type: http
-    url: "https://sub1.smallstrawberry.com/api/v1/client/subscribe?token=<PROVIDE1_TOKEN>"
-    path: "./proxy_provider/provide1.yaml"
-    interval: 21600
-    override:
-      additional-prefix: "provide1 | "
-  provide2:
-    type: http
-    url: "https://c7a91e3b-84d2-4c6f-9b71-2e8d4a6f3c11.com/sabusuku?token=<PROVIDE2_TOKEN>"
-    path: "./proxy_provider/provide2.yaml"
-    interval: 21600
-    override:
-      additional-prefix: "provide2 | "
 
   provide3:
     type: http
@@ -73,6 +59,22 @@ proxy-providers:
     interval: 21600
     override:
       additional-prefix: "provide3 | "
+
+  provide1:
+    type: http
+    url: "https://sub1.smallstrawberry.com/api/v1/client/subscribe?token=<PROVIDE1_TOKEN>"
+    path: "./proxy_provider/provide1.yaml"
+    interval: 21600
+    override:
+      additional-prefix: "provide1 | "
+
+  provide2:
+    type: http
+    url: "https://c7a91e3b-84d2-4c6f-9b71-2e8d4a6f3c11.com/sabusuku?token=<PROVIDE2_TOKEN>"
+    path: "./proxy_provider/provide2.yaml"
+    interval: 21600
+    override:
+      additional-prefix: "provide2 | "
 
   provide4:
     type: http
@@ -116,9 +118,21 @@ proxy-groups:
       - "🌍 其它"
       - "🌐 全部"
 
-  - name: "🤖 AI"
+  - name: "🤖 AI" #Gemini
     type: select
     proxies:
+      - "🇭🇰 香港"
+      - "🇹🇼 台湾"
+      - "🇺🇸 美国"
+      - "🇯🇵 日本"
+      - "🌍 其它"
+      - "🌐 全部"
+      - DIRECT
+
+  - name: "⚫ OpenAI"
+    type: select
+    proxies:
+      - "🇯🇵 日本 | provide3 OpenAI"
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
@@ -141,6 +155,7 @@ proxy-groups:
   - name: "🎞️ Bahamut"
     type: select
     proxies:
+      - "🇹🇼 台湾 | provide2 Bahamut"
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
@@ -222,7 +237,18 @@ proxy-groups:
   - name: "🇹🇼 台湾"
     type: url-test
     # include-all-providers: true
-    use: [provide1, provide2, provide4]
+    use: [provide1, provide2, provide3, provide4]
+    filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
+    exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
+    url: "https://cp.cloudflare.com"
+    interval: 300
+    tolerance: 50
+    lazy: true
+
+  - name: "🇹🇼 台湾 | provide2 Bahamut"
+    type: url-test
+    # include-all-providers: true
+    use: [provide2]
     filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     url: "https://cp.cloudflare.com"
@@ -245,6 +271,17 @@ proxy-groups:
     type: url-test
     # include-all-providers: true
     use: [provide1, provide2, provide3, provide4]
+    filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
+    exclude-filter: '(?i)尼日利亚|官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
+    url: "https://cp.cloudflare.com"
+    interval: 300
+    tolerance: 50
+    lazy: true
+
+  - name: "🇯🇵 日本 | provide3 OpenAI"
+    type: url-test
+    # include-all-providers: true
+    use: [provide3]
     filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     url: "https://cp.cloudflare.com"
@@ -304,7 +341,9 @@ rules:
 
   # 广告
   # - "RULE-SET,ads,🛑 广告拦截"
-
+  
+  #OpenAI
+  - "GEOSITE,openai,⚫ OpenAI"
   # AI
   - "GEOSITE,category-ai-!cn,🤖 AI"
 
