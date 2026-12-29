@@ -96,26 +96,26 @@ rule-providers:
   #  interval: 86400
   #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ads.yaml"
 
-  #ai:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ai.yaml"
+  ai:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/ai.yaml"
 
-  #youtube:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/youtube.yaml"
+  youtube:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/youtube.yaml"
 
-  #disney:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
+  disney:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/disney.yaml"
 
   #apple:
   #  type: http
@@ -124,12 +124,12 @@ rule-providers:
   #  interval: 86400
   #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/apple.yaml"
 
-  #google:
-  #  type: http
-  #  behavior: classical
-  #  format: yaml
-  #  interval: 86400
-  #  url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/google.yaml"
+  google:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: "https://cdn.jsdelivr.net/gh/PatrickJanai/Rules@main/Clash/rules/google.yaml"
 
   software:
     type: http
@@ -157,20 +157,6 @@ proxy-groups:
       - "🇯🇵 日本"
       - "🌍 其它"
       - "🌐 全部"
-
-  - name: "✨ Gemini"
-    type: select
-    proxies:
-      - "🇯🇵 日本-provide3"
-      - "🚀 Default"
-      - "♻️ 自动"
-      - "🇭🇰 香港"
-      - "🇹🇼 台湾"
-      - "🇺🇸 美国"
-      - "🇯🇵 日本"
-      - "🌍 其它"
-      - "🌐 全部"
-      - DIRECT
 
   - name: "🤖 AI"
     type: select
@@ -300,18 +286,7 @@ proxy-groups:
   - name: "🇯🇵 日本"
     type: url-test
     # include-all-providers: true
-    use: [provide1, provide2, provide3, provide4]
-    filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
-    exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
-    url: "https://cp.cloudflare.com"
-    interval: 300
-    tolerance: 50
-    lazy: true
-
-  - name: "🇯🇵 日本-provide3"
-    type: url-test
-    # include-all-providers: true
-    use: [provide3]
+    use: [provide1, provide3, provide4]
     filter: '(?i)🇯🇵|日本|日|\bJP\b|\bJPN\b|Japan|Tokyo|Osaka'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     url: "https://cp.cloudflare.com"
@@ -367,27 +342,24 @@ rules:
   - "GEOIP,private,DIRECT,no-resolve"
 
   # 广告
-  # - "GEOSITE,category-ads-all,🛑 广告拦截"
+  # - "RULE-SET,ads,🛑 广告拦截"
 
   # AI
-  - "GEOSITE,category-ai-!cn,🤖 AI"
+  - "RULE-SET,ai,🤖 AI"
 
   # Media
-  - "GEOSITE,disney,🎬 Media"
+  - "RULE-SET,disney,🎬 Media"
   - "GEOSITE,netflix,🎬 Media"
-  - "GEOSITE,youtube,🎬 Media"
+  - "RULE-SET,youtube,🎬 Media"
 
   # Bahamut
   - "GEOSITE,bahamut,🎞️ Bahamut"
 
   # Apple
-  # - "GEOSITE,apple,🍎 苹果服务"
+  # - "RULE-SET,apple,🍎 苹果服务"
 
   # Google
-  - "GEOSITE,google,🔍 Google"
-
-  #gemini
-  - "GEOSITE,google-deepmind,✨ Gemini"
+  - "RULE-SET,google,🔍 Google"
 
   # Telegram
   - "GEOSITE,telegram,🖥️ Software"
