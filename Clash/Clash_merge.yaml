@@ -345,7 +345,7 @@ rules:
   # - "RULE-SET,ads,🛑 广告拦截"
 
   # AI
-  - "GEOSITE,ai,🤖 AI"
+  - "GEOSITE,category-ai-!cn,🤖 AI"
 
   # Media
   - "GEOSITE,disney,🎬 Media"
@@ -362,7 +362,7 @@ rules:
   - "GEOSITE,google,🔍 Google"
 
   # Telegram
-  - "RULE-SET,telegram,🖥️ Software"
+  - "GEOSITE,telegram,🖥️ Software"
 
   # Microsoft
   - "GEOSITE,microsoft,Ⓜ️ Microsoft"
