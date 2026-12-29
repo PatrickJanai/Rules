@@ -264,7 +264,7 @@ proxy-groups:
   - name: "🇹🇼 台湾"
     type: url-test
     # include-all-providers: true
-    use: [provide1, provide2, provide3, provide4]
+    use: [provide1, provide2, provide4]
     filter: '(?i)🇹🇼|台湾|台|\bTW\b|\bTWN\b|Taiwan|Taipei'
     exclude-filter: '(?i)官网|流量|剩余|到期|过期|套餐|订阅|重置|traffic|expire|expired|subscription|reset|official|website'
     url: "https://cp.cloudflare.com"
@@ -336,6 +336,9 @@ rules:
 
   # 软件进程优先
   - "RULE-SET,software,🖥️ Software"
+  
+  # Telegram
+  - "GEOSITE,telegram,🖥️ Software"
 
   # 私有地址 / 局域网
   - "GEOSITE,private,DIRECT"
@@ -361,8 +364,6 @@ rules:
   # Google
   - "GEOSITE,google,🔍 Google"
 
-  # Telegram
-  - "GEOSITE,telegram,🖥️ Software"
 
   # Microsoft
   - "GEOSITE,microsoft,Ⓜ️ Microsoft"
