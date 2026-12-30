@@ -118,18 +118,18 @@ proxy-groups:
       - "🌍 其它"
       - "🌐 全部"
 
-  - name: "🤖 AI" #Gemini
+  - name: "🤖 AI" #Gemini US
     type: select
-    proxies:
+    proxies: 
+      - "🇺🇸 美国"
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
-      - "🇺🇸 美国"
       - "🇯🇵 日本"
       - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
-  - name: "⚫ OpenAI"
+  - name: "⚫ OpenAI" #JP
     type: select
     proxies:
       - "🇯🇵 日本 | provide3 OpenAI"
@@ -141,7 +141,7 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  - name: "🎬 Media"
+  - name: "🎬 Media" #HK
     type: select
     proxies:
       - "🇭🇰 香港"
@@ -152,7 +152,7 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  - name: "🎞️ Bahamut"
+  - name: "🎞️ Bahamut" #TW
     type: select
     proxies:
       - "🇹🇼 台湾 | provide2 Bahamut"
@@ -164,7 +164,7 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  - name: "Ⓜ️ Microsoft"
+  - name: "Ⓜ️ Microsoft" #HK
     type: select
     proxies:
       - "🇭🇰 香港"
@@ -175,23 +175,23 @@ proxy-groups:
       - "🌐 全部"
       - DIRECT
 
-  - name: "🔍 Google"
+  - name: "🔍 Google" #US
     type: select
     proxies:
+      - "🇺🇸 美国"
       - "🇭🇰 香港"
       - "🇹🇼 台湾"
-      - "🇺🇸 美国"
       - "🇯🇵 日本"
       - "🌍 其它"
       - "🌐 全部"
       - DIRECT
 
-  - name: "🖥️ Software"
+  - name: "🖥️ Software" #STEAM HK
     type: select
     proxies:
+      - "🇭🇰 香港"
       - "🚀 Default"
       - "♻️ 自动"
-      - "🇭🇰 香港"
       - "🇹🇼 台湾"
       - "🇺🇸 美国"
       - "🇯🇵 日本"
